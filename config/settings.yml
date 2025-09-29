@@ -1,0 +1,3 @@
+redis:
+  sidekiq_db: "1"
+  cache_db: "2"
