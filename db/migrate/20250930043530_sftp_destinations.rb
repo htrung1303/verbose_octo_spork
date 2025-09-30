@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class SftpDestinations < ActiveRecord::Migration[8.0]
   def change
     create_table :sftp_destinations do |t|
