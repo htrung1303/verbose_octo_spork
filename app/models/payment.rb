@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class Payment < ApplicationRecord
   belongs_to :employee
   belongs_to :export_file
@@ -5,7 +7,7 @@ class Payment < ApplicationRecord
   enum :status, {
     pending: 0,
     exported: 1,
-    failed: 2
+    failed: 2,
   }
 
   validates :pay_date, presence: true

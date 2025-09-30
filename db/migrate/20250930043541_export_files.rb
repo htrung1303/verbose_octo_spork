@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class ExportFiles < ActiveRecord::Migration[8.0]
   def change
     create_table :export_files do |t|

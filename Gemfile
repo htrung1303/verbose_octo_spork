@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 source "https://rubygems.org"
 
 gem "config"
@@ -47,7 +49,10 @@ group :development, :test do
   gem "brakeman", require: false
   gem "rspec-rails"
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
+  gem "rubocop-airbnb", require: false
+  gem "rubocop-performance", require: false
   gem "rubocop-rails-omakase", require: false
+  gem "rubocop-rspec", require: false
 end
 
 group :test do
