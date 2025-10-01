@@ -1,0 +1,3 @@
+export_payroll:
+  class: ExportPayrollJob
+  cron: "00 17 * * *"

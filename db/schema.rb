@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_09_30_050000) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_02_083459) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -23,11 +23,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_30_050000) do
 
   create_table "export_files", force: :cascade do |t|
     t.bigint "sftp_destination_id"
-    t.string "file_name", null: false
     t.string "file_path", null: false
     t.string "file_size", null: false
-    t.integer "status", limit: 2, default: 0, null: false
-    t.datetime "exported_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["sftp_destination_id"], name: "index_export_files_on_sftp_destination_id"
@@ -57,9 +54,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_30_050000) do
     t.string "host", null: false
     t.integer "port", default: 22, null: false
     t.string "username", null: false
-    t.string "password", null: false
     t.boolean "active", default: true
-    t.text "description"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end

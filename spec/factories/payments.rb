@@ -9,5 +9,9 @@ FactoryBot.define do
     amount_cents { Faker::Number.between(from: 1, to: 1000000) }
     currency { "AUD" }
     pay_date { Faker::Date.between(from: Date.today, to: Date.today + 1.month) }
+
+    trait :skip_validation do
+      to_create { |instance| instance.save(validate: false) }
+    end
   end
 end

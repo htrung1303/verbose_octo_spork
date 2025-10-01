@@ -9,7 +9,7 @@ RSpec.describe Payment, type: :model do
   end
 
   describe "enums" do
-    it { is_expected.to define_enum_for(:status).with_values({ pending: 0, exported: 1, failed: 2 }) }
+    it { is_expected.to define_enum_for(:status).with_values({ pending: 0, processing: 1, exported: 2 }) }
   end
 
   describe "validations" do
