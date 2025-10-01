@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_09_30_043541) do
+ActiveRecord::Schema[8.0].define(version: 2025_09_30_050000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -19,17 +19,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_30_043541) do
     t.string "code", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-  end
-
-  create_table "employees", force: :cascade do |t|
-    t.bigint "company_id"
-    t.string "name", null: false
-    t.string "code", null: false
-    t.string "bank_bsb", null: false
-    t.string "bank_account", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["company_id"], name: "index_employees_on_company_id"
   end
 
   create_table "export_files", force: :cascade do |t|
@@ -45,7 +34,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_30_043541) do
   end
 
   create_table "payments", force: :cascade do |t|
-    t.bigint "employee_id"
     t.bigint "export_file_id"
     t.date "pay_date", null: false
     t.string "currency", null: false
@@ -53,6 +41,12 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_30_043541) do
     t.integer "status", limit: 2, default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "employee_id", null: false
+    t.string "bank_bsb", null: false
+    t.string "bank_account", null: false
+    t.bigint "company_id", null: false
+    t.index ["company_id", "employee_id"], name: "index_payments_on_company_id_and_employee_id"
+    t.index ["company_id"], name: "index_payments_on_company_id"
     t.index ["employee_id"], name: "index_payments_on_employee_id"
     t.index ["export_file_id"], name: "index_payments_on_export_file_id"
     t.index ["status", "pay_date"], name: "index_payments_on_status_and_pay_date"
@@ -70,7 +64,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_30_043541) do
     t.datetime "updated_at", null: false
   end
 
-  add_foreign_key "employees", "companies"
   add_foreign_key "export_files", "sftp_destinations"
-  add_foreign_key "payments", "employees"
+  add_foreign_key "payments", "companies"
 end

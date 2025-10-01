@@ -2,6 +2,7 @@
 
 source "https://rubygems.org"
 
+gem "activerecord-import"
 gem "config"
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 8.0.2", ">= 8.0.2.1"
@@ -47,6 +48,9 @@ group :development, :test do
 
   # Static analysis for security vulnerabilities [https://brakemanscanner.org/]
   gem "brakeman", require: false
+  gem "factory_bot_rails"
+  gem "faker"
+  gem "pry-byebug"
   gem "rspec-rails"
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-airbnb", require: false
