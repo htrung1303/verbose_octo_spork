@@ -195,7 +195,7 @@ export_payroll:
 Rake task is recommended for manual export with the arguments as follows:
 - path: The path to the directory where the payroll file will be exported
 - time: The date of the payroll file
-- sftp_export: Whether to export to SFTP (true/false)
+- sftp_export: Whether to export to SFTP (true/false). If set to false, the file will be exported to a local directory which is defined in the path argument.
 
 ```bash
 # Docker
