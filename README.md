@@ -53,7 +53,12 @@ A Rails 8 API application for automated payroll file generation and SFTP export 
    ```
 
 3. **Access the Application**
+  # Docker
    - API: http://localhost:3001
+   - Sidekiq Dashboard: http://localhost:3001/sidekiq
+  # Local
+   - API: http://localhost:3000
+   - Sidekiq Dashboard: http://localhost:3000/sidekiq
 
 ### Option 2: Local Development
 
@@ -99,6 +104,9 @@ A Rails 8 API application for automated payroll file generation and SFTP export 
 - Exponential backoff strategy (5 attempts)
 
 ## 📊 API Endpoints
+
+### Monitoring
+- `GET /sidekiq` - Background job monitoring dashboard
 
 ### Payment Processing
 - `POST /api/v1/payments` - Bulk payment ingestion
