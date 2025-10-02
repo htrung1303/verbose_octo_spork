@@ -5,7 +5,7 @@ A Rails 8 API application for automated payroll file generation and SFTP export 
 ## 🚀 Features
 
 ### Core Functionality
-- **Automated Payroll Export**: Daily scheduled export of payment data to CSV format
+- **Automated Payroll Export**: Daily scheduled export of payment data to TXT format
 - **SFTP Integration**: Secure file transfer to remote servers with SSH key authentication
 - **Duplicate Prevention**: Atomic processing to prevent concurrent export conflicts
 - **Error Handling**: Retry logic for transient errors, permanent error detection
@@ -246,16 +246,98 @@ curl -X POST http://localhost:3001/api/v1/payments \
 
 ## 🧪 Testing
 
-### Run Test Suite
+### RSpec Test Suite
+
+The application includes comprehensive RSpec tests covering all components:
+
 ```bash
-# Docker
+# Run all tests
 docker-compose exec api bundle exec rspec
 
-# Local
-bundle exec rspec
+# Run specific test suites
+docker-compose exec api bundle exec rspec spec/services/
+docker-compose exec api bundle exec rspec spec/models/
+docker-compose exec api bundle exec rspec spec/requests/
+docker-compose exec api bundle exec rspec spec/forms/
+
+# With detailed output
+docker-compose exec api bundle exec rspec --format documentation
 ```
 
-### Linting
+**Test Coverage:**
+- ✅ **Models**: Payment, Company, SftpDestination, ExportFile
+  - Validations (BSB format, currency, amounts)
+  - Associations and relationships
+  - Status enums and transitions
+  
+- ✅ **Services**: ExportPayrollFileService, SftpExportService
+  - File generation logic
+  - SFTP upload operations
+  - Error handling and rollback
+
+  
+- ✅ **Forms**: PaymentsIngestionForm
+  - Bulk payment validation
+  - Duplicate employee ID detection
+  - Import error handling
+  
+- ✅ **API**: Payments endpoint
+  - Successful payment creation
+  - Validation error responses
+  - Bulk import functionality
+
+### End-to-End Test Results
+
+**Complete test documentation with actual results**: [E2E_TEST.md](E2E_TEST.md)
+
+The E2E test demonstrates the complete workflow:
+1. ✅ Payment ingestion via REST API
+2. ✅ Database storage with `pending` status  
+3. ✅ Payroll export processing
+4. ✅ Status update to `exported`
+5. ✅ TXT file generation (comma-separated format)
+6. ✅ Export file record creation
+
+
+**Run the E2E test suite:**
+```bash
+# Automated test script with 4 test scenarios
+./run_e2e_test.sh
+```
+
+**Or test manually:**
+```bash
+# 1. Create payments via API
+curl -X POST http://localhost:3001/api/v1/payments \
+  -H "Content-Type: application/json" \
+  -d '{
+    "company_id": "comp001",
+    "payments": [{
+      "employee_id": "TEST001",
+      "bank_bsb": "123456",
+      "bank_account": "987654321",
+      "amount_cents": 150000,
+      "currency": "AUD",
+      "pay_date": "'$(date +%Y-%m-%d)'"
+    }]
+  }'
+
+# 2. Run export
+docker-compose exec api bin/rails runner "
+  ExportPayrollFileService.new('tmp/demo', Date.current, sftp_export: false).perform
+"
+
+# 3. View results
+docker-compose exec api cat tmp/demo/Payroll_$(date +%Y%m%d).txt
+```
+
+**Expected Output:**
+```
+comp001,TEST001,123456,987654321,150000,AUD,2025-10-03
+```
+
+### Code Quality
+
 ```bash
 # Ruby linting
 bundle exec rubocop
