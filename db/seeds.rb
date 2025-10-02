@@ -32,3 +32,17 @@ end
 
 puts "✨ Seeding completed!"
 puts "📊 Created #{Company.count} companies"
+
+puts "Creating sftp destinations..."
+
+sftp_destinations_data = [
+  { name: "SFTP Destination 1", host: "43.207.133.25", port: 22, username: "ec2-user" },
+]
+
+sftp_destinations_data.each do |sftp_destination_attrs|
+  sftp_destination = SftpDestination.find_or_create_by!(name: sftp_destination_attrs[:name]) do |sd|
+    sd.host = sftp_destination_attrs[:host]
+    sd.port = sftp_destination_attrs[:port]
+    sd.username = sftp_destination_attrs[:username]
+  end
+end

@@ -6,8 +6,8 @@ class Payment < ApplicationRecord
 
   enum :status, {
     pending: 0,
-    exported: 1,
-    failed: 2,
+    processing: 1,
+    exported: 2,
   }
 
   validates :pay_date, presence: true, comparison: { greater_than_or_equal_to: -> { Date.current } }
