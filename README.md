@@ -49,7 +49,7 @@ A Rails 8 API application for automated payroll file generation and SFTP export 
    docker-compose up --build
    
    # In another terminal, setup database
-   docker-compose exec api rails db:create db:migrate db:seed
+   docker-compose exec api bin/rails db:create db:migrate db:seed
    ```
 
 3. **Access the Application**
