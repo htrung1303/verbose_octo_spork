@@ -27,7 +27,7 @@ services:
     ports:
       - "3001:3000"
     env_file:
-      - docker/api/development/.env
+      - .env
     depends_on:
       - db
 
@@ -40,7 +40,7 @@ services:
     volumes:
       - .:/rails
     env_file:
-      - docker/api/development/.env
+      - .env
     depends_on:
       - redis
       - db

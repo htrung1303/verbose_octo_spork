@@ -9,6 +9,12 @@ Rails.application.routes.draw do
 
   # Sidekiq web interface for monitoring background jobs
   require "sidekiq/web"
+  require "sidekiq/cron/web"
+  
+  # Configure Sidekiq::Web with session middleware for CSRF protection
+  Sidekiq::Web.use ActionDispatch::Cookies
+  Sidekiq::Web.use ActionDispatch::Session::CookieStore, key: "_sidekiq_session"
+  
   mount Sidekiq::Web => "/sidekiq"
 
   namespace :api do
